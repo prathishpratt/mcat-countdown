@@ -1,0 +1,109 @@
+/* ---------- Design tokens: change colors here only ---------- */
+:root {
+  --lavender-bg: #e9e4f7;
+  /* page background */
+  --card-bg: #fbf9ff;
+  /* warm off-white panel */
+  --lavender-deep: #6b5b95;
+  /* big number, bar fill */
+  --lavender-soft: #cfc6ea;
+  /* bar track */
+  --text: #3b3355;
+  /* body text */
+  --text-muted: #7a7194;
+  /* labels, author */
+}
+
+/* ---------- Page ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--lavender-bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Center the card on the screen */
+  min-height: 100vh;
+  /* body fills the screen, so there is space to center in */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* vertical (main axis in a column) */
+  align-items: center;
+  /* horizontal (cross axis) */
+}
+
+/* ---------- Card ---------- */
+.card {
+  width: min(90vw, 900px);
+  padding: 3rem 4rem;
+  background: var(--card-bg);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(107, 91, 149, 0.15);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------- Countdown ---------- */
+.days-number {
+  margin: 0.5rem 0 0;
+  font-size: clamp(6rem, 18vw, 12rem);
+  /* big, readable from the desk */
+  font-weight: 700;
+  line-height: 1;
+  color: var(--lavender-deep);
+}
+
+.days-label {
+  margin: 0.25rem 0 2rem;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Progress bar ---------- */
+.progress-track {
+  height: 14px;
+  background: var(--lavender-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  /* keeps the fill inside the rounded track */
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  /* JavaScript will set this */
+  background: var(--lavender-deep);
+  border-radius: 999px;
+}
+
+.progress-label {
+  margin: 0.75rem 0 2rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Quote ---------- */
+.quote blockquote {
+  margin: 0;
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.quote-author {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
