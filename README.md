@@ -2,7 +2,7 @@
 
 A calm desk countdown for the MCAT on **April 9, 2027**, shown full-screen on a Samsung tablet in landscape.
 
-It shows the days left, a progress bar of calendar days elapsed, and one motivational quote per day, on a soft lavender background.
+It shows the days left, a progress bar of calendar days elapsed, and a new uplifting quote on every refresh (from a hand-picked list in `quotes.json`), on a soft lavender background.
 
 Built with plain HTML, CSS and JavaScript. No framework, no backend.
 
@@ -17,4 +17,5 @@ python3 -m http.server 5500
 
 ```bash
 node dates.test.js
+node quotes.test.js
 ```
