@@ -4,20 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MCAT Countdown</title>
+    <meta name="description" content="Days left to the MCAT, with a new uplifting quote each time." />
+    <meta name="theme-color" content="#6b5b95" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
     <main class="card">
+      <!-- Decorative only: empty alt so screen readers skip it. -->
+      <img class="stethoscope" src="./stethoscope.svg" alt="" />
+
       <h1 class="eyebrow">Road to the MCAT</h1>
 
       <section class="countdown" aria-label="Days left">
         <p class="days-number" id="daysLeft">--</p>
-        <p class="days-label">days to go</p>
+        <p class="days-label" id="daysLabel">days to go</p>
       </section>
 
       <section class="progress" aria-label="Progress to exam day">
-        <div class="progress-track">
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="progress-fill" id="progressFill"></div>
         </div>
         <p class="progress-label" id="progressLabel">--% of the way there</p>

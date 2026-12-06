@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed background so Android can crop it to any shape (maskable). -->
+  <rect width="512" height="512" fill="#6b5b95" />
+  <!-- Stethoscope, kept inside the central safe zone. -->
+  <g transform="translate(63 96) scale(5.5)" fill="none" stroke="#fbf9ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="16" cy="6" r="2.5" fill="#fbf9ff" />
+    <circle cx="36" cy="6" r="2.5" fill="#fbf9ff" />
+    <path d="M16 8 V20 C16 28 21 32 26 32 C31 32 36 28 36 20 V8" />
+    <path d="M26 32 V42 C26 52 34 56 42 54 C48 52 50 47 50 44" />
+    <circle cx="50" cy="38" r="6" />
+    <circle cx="50" cy="38" r="2" fill="#fbf9ff" />
+  </g>
+</svg>

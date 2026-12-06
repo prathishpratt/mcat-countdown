@@ -26,3 +26,11 @@ export function getProgress(startDate, today, examDate) {
   const percent = (daysDone / totalDays) * 100;
   return Math.min(100, Math.max(0, percent)); // clamp, like np.clip
 }
+
+// What the big number and the label under it should say.
+// Exam day gets a kind message instead of "0 days to go".
+export function countdownText(daysLeft) {
+  if (daysLeft === 0) return { number: "Today", label: "is the day. You are ready." };
+  if (daysLeft === 1) return { number: "1", label: "day to go" };
+  return { number: String(daysLeft), label: "days to go" };
+}

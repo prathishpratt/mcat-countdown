@@ -1,17 +1,12 @@
 /* ---------- Design tokens: change colors here only ---------- */
 :root {
-  --lavender-bg: #e9e4f7;
-  /* page background */
-  --card-bg: #fbf9ff;
-  /* warm off-white panel */
-  --lavender-deep: #6b5b95;
-  /* big number, bar fill */
-  --lavender-soft: #cfc6ea;
-  /* bar track */
-  --text: #3b3355;
-  /* body text */
-  --text-muted: #7a7194;
-  /* labels, author */
+  --lavender-bg: #e9e4f7;   /* page background */
+  --card-bg: #fbf9ff;       /* warm off-white panel */
+  --lavender-deep: #6b5b95; /* big number, bar fill */
+  --lavender-soft: #cfc6ea; /* bar track */
+  --text: #3b3355;          /* body text */
+  --text-muted: #6e6589;    /* labels, author */
+  --flag-opacity: 0.08;     /* how faint the flag is */
 }
 
 /* ---------- Page ---------- */
@@ -27,23 +22,43 @@ body {
 
   /* Center the card on the screen */
   min-height: 100vh;
-  /* body fills the screen, so there is space to center in */
+  min-height: 100dvh;        /* tablets: ignore the browser bar if supported */
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  /* vertical (main axis in a column) */
-  align-items: center;
-  /* horizontal (cross axis) */
+  justify-content: center;   /* vertical (main axis in a column) */
+  align-items: center;       /* horizontal (cross axis) */
+  padding: 1rem;
 }
 
-/* ---------- Card ---------- */
+/* ---------- Layer 1: faint flag watermark ----------
+   A pseudo-element is an extra "box" CSS adds without touching the HTML. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("./flag.svg") center / cover no-repeat;
+  opacity: var(--flag-opacity);
+  pointer-events: none;      /* taps go through to the page */
+  z-index: -1;               /* always behind the card */
+}
+
+/* ---------- Layer 2: card ---------- */
 .card {
+  position: relative;        /* lets the stethoscope sit in its corner */
   width: min(90vw, 900px);
   padding: 3rem 4rem;
   background: var(--card-bg);
   border-radius: 24px;
   box-shadow: 0 10px 40px rgba(107, 91, 149, 0.15);
   text-align: center;
+}
+
+.stethoscope {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 3.5rem;
+  opacity: 0.25;
 }
 
 .eyebrow {
@@ -58,11 +73,12 @@ body {
 /* ---------- Countdown ---------- */
 .days-number {
   margin: 0.5rem 0 0;
-  font-size: clamp(6rem, 18vw, 12rem);
-  /* big, readable from the desk */
+  /* Big, but limited by height too, so it fits short landscape screens. */
+  font-size: clamp(5rem, min(18vw, 30vh), 12rem);
   font-weight: 700;
   line-height: 1;
   color: var(--lavender-deep);
+  font-variant-numeric: tabular-nums; /* digits keep the same width when the number changes */
 }
 
 .days-label {
@@ -76,14 +92,12 @@ body {
   height: 14px;
   background: var(--lavender-soft);
   border-radius: 999px;
-  overflow: hidden;
-  /* keeps the fill inside the rounded track */
+  overflow: hidden;          /* keeps the fill inside the rounded track */
 }
 
 .progress-fill {
   height: 100%;
-  width: 0%;
-  /* JavaScript will set this */
+  width: 0%;                 /* JavaScript will set this */
   background: var(--lavender-deep);
   border-radius: 999px;
 }
@@ -100,10 +114,41 @@ body {
   font-size: 1.4rem;
   font-style: italic;
   line-height: 1.5;
+  text-wrap: balance;        /* even line lengths for long quotes */
+  overflow-wrap: anywhere;   /* a very long word can never overflow */
 }
 
 .quote-author {
   margin: 0.5rem 0 0;
   font-size: 0.95rem;
   color: var(--text-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Short landscape screens (small tablets, browser bar showing). */
+@media (max-height: 700px) {
+  .card {
+    padding: 1.75rem 3rem;
+  }
+  .days-label {
+    margin-bottom: 1rem;
+  }
+  .progress-label {
+    margin-bottom: 1rem;
+  }
+  .quote blockquote {
+    font-size: 1.2rem;
+  }
+}
+
+/* Tablet turned to portrait: narrower padding. */
+@media (orientation: portrait) {
+  .card {
+    width: 92vw;
+    padding: 2.5rem 1.5rem;
+  }
+  .stethoscope {
+    width: 2.5rem;
+  }
 }

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1000">
+<defs><polygon id="s" points="0.0,-30.8 6.9,-9.5 29.3,-9.5 11.2,3.6 18.1,24.9 0.0,11.8 -18.1,24.9 -11.2,3.6 -29.3,-9.5 -6.9,-9.5" fill="#fff"/></defs>
+<rect width="1900" height="1000" fill="#fff"/>
+<rect y="0.0" width="1900" height="76.9" fill="#b22234"/>
+<rect y="153.8" width="1900" height="76.9" fill="#b22234"/>
+<rect y="307.7" width="1900" height="76.9" fill="#b22234"/>
+<rect y="461.5" width="1900" height="76.9" fill="#b22234"/>
+<rect y="615.4" width="1900" height="76.9" fill="#b22234"/>
+<rect y="769.2" width="1900" height="76.9" fill="#b22234"/>
+<rect y="923.1" width="1900" height="76.9" fill="#b22234"/>
+<rect width="760" height="538.5" fill="#3c3b6e"/>
+<use href="#s" x="63.3" y="53.8"/>
+<use href="#s" x="190.0" y="53.8"/>
+<use href="#s" x="316.7" y="53.8"/>
+<use href="#s" x="443.3" y="53.8"/>
+<use href="#s" x="570.0" y="53.8"/>
+<use href="#s" x="696.7" y="53.8"/>
+<use href="#s" x="126.7" y="107.7"/>
+<use href="#s" x="253.3" y="107.7"/>
+<use href="#s" x="380.0" y="107.7"/>
+<use href="#s" x="506.7" y="107.7"/>
+<use href="#s" x="633.3" y="107.7"/>
+<use href="#s" x="63.3" y="161.5"/>
+<use href="#s" x="190.0" y="161.5"/>
+<use href="#s" x="316.7" y="161.5"/>
+<use href="#s" x="443.3" y="161.5"/>
+<use href="#s" x="570.0" y="161.5"/>
+<use href="#s" x="696.7" y="161.5"/>
+<use href="#s" x="126.7" y="215.4"/>
+<use href="#s" x="253.3" y="215.4"/>
+<use href="#s" x="380.0" y="215.4"/>
+<use href="#s" x="506.7" y="215.4"/>
+<use href="#s" x="633.3" y="215.4"/>
+<use href="#s" x="63.3" y="269.2"/>
+<use href="#s" x="190.0" y="269.2"/>
+<use href="#s" x="316.7" y="269.2"/>
+<use href="#s" x="443.3" y="269.2"/>
+<use href="#s" x="570.0" y="269.2"/>
+<use href="#s" x="696.7" y="269.2"/>
+<use href="#s" x="126.7" y="323.1"/>
+<use href="#s" x="253.3" y="323.1"/>
+<use href="#s" x="380.0" y="323.1"/>
+<use href="#s" x="506.7" y="323.1"/>
+<use href="#s" x="633.3" y="323.1"/>
+<use href="#s" x="63.3" y="376.9"/>
+<use href="#s" x="190.0" y="376.9"/>
+<use href="#s" x="316.7" y="376.9"/>
+<use href="#s" x="443.3" y="376.9"/>
+<use href="#s" x="570.0" y="376.9"/>
+<use href="#s" x="696.7" y="376.9"/>
+<use href="#s" x="126.7" y="430.8"/>
+<use href="#s" x="253.3" y="430.8"/>
+<use href="#s" x="380.0" y="430.8"/>
+<use href="#s" x="506.7" y="430.8"/>
+<use href="#s" x="633.3" y="430.8"/>
+<use href="#s" x="63.3" y="484.6"/>
+<use href="#s" x="190.0" y="484.6"/>
+<use href="#s" x="316.7" y="484.6"/>
+<use href="#s" x="443.3" y="484.6"/>
+<use href="#s" x="570.0" y="484.6"/>
+<use href="#s" x="696.7" y="484.6"/>
+</svg>

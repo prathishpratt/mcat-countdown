@@ -1,4 +1,4 @@
-import { EXAM_DATE, START_DATE, getDaysLeft, getProgress } from "./dates.js";
+import { EXAM_DATE, START_DATE, getDaysLeft, getProgress, countdownText } from "./dates.js";
 import { fetchQuoteList, nextQuote, FALLBACK_QUOTES } from "./quotes.js";
 
 const STORAGE_KEY = "mcat-quote-bag"; // remembers which quotes were already shown
@@ -9,8 +9,12 @@ function renderCountdown() {
   const daysLeft = getDaysLeft(today, EXAM_DATE);
   const progress = getProgress(START_DATE, today, EXAM_DATE);
 
-  document.getElementById("daysLeft").textContent = daysLeft;
+  const { number, label } = countdownText(daysLeft);
+  document.getElementById("daysLeft").textContent = number;
+  document.getElementById("daysLabel").textContent = label;
+
   document.getElementById("progressFill").style.width = `${progress}%`;
+  document.getElementById("progressTrack").setAttribute("aria-valuenow", Math.round(progress)); // for screen readers
   document.getElementById("progressLabel").textContent =
     `${Math.round(progress)}% of the way there`;
 }
@@ -54,11 +58,36 @@ async function loadQuote() {
   saveBag(state);
 }
 
+// ---------- Keep the screen on (Wake Lock API) ----------
+// Works only while this page is visible, and only over HTTPS or localhost.
+// The browser drops the lock when the page is hidden, so we ask again on return.
+async function keepScreenOn() {
+  if (!("wakeLock" in navigator)) return; // older browsers: the tablet's own sleep setting applies
+  try {
+    await navigator.wakeLock.request("screen");
+  } catch (err) {
+    console.warn("Could not keep the screen on:", err.message); // e.g. battery saver is on
+  }
+}
+
+// ---------- Offline support ----------
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker
+    .register("./service-worker.js")
+    .catch((err) => console.warn("Service worker failed:", err));
+}
+
 // ---------- Start ----------
 renderCountdown();
 loadQuote();
+keepScreenOn();
+registerServiceWorker();
 
 setInterval(renderCountdown, 60 * 1000); // catches midnight while the tablet stays on
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") renderCountdown(); // catches waking the tablet
+  if (document.visibilityState === "visible") {
+    renderCountdown(); // catches waking the tablet
+    keepScreenOn();
+  }
 });
