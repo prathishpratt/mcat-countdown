@@ -58,7 +58,8 @@ export function nextQuote(quotes, state, random = Math.random) {
     state.order.length === quotes.length && // list changed? start a new bag
     Number.isInteger(state.pos) &&
     state.pos >= 0 &&
-    state.pos < quotes.length;
+    state.pos < quotes.length &&
+    state.order.every((i) => Number.isInteger(i) && i >= 0 && i < quotes.length); // no garbage indexes
 
   const order = usable ? state.order : shuffledOrder(quotes.length, random);
   const pos = usable ? state.pos : 0;

@@ -36,6 +36,7 @@ for (let i = 0; i < list.length; i++) {
 check("5 loads show 5 different quotes", new Set(seen).size, 5);
 check("6th load starts a new bag", nextQuote(list, state).state.pos, 1);
 check("Corrupt saved state -> new bag", nextQuote(list, { order: "oops", pos: 2 }).state.pos, 1);
+check("Bad index in saved order -> new bag", nextQuote(list, { order: [0, 1, 2, 3, 99], pos: 4 }).quote !== undefined, true);
 check("List grew -> new bag", nextQuote(list, { order: [0, 1, 2], pos: 1 }).state.order.length, 5);
 
 // --- quotes.json itself ---
